@@ -99,24 +99,24 @@ jobs:
       # Trivy Filesystem Scan Backend
       #########################################################
 
-      # - name: Trivy Filesystem Scan
-      #   uses: aquasecurity/trivy-action@v0.36.0
-      #   with:
-      #     scan-type: fs
-      #     scan-ref: ./backend/package-lock.json
-      #     severity: HIGH,CRITICAL
-      #     exit-code: 1
+      - name: Trivy Filesystem Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: ./backend/package-lock.json
+          severity: HIGH,CRITICAL
+          exit-code: 1
 
       ########################################################
       # Trivy Filesystem Scan Frontend
       #########################################################
-      # - name: Trivy Filesystem Scan - Frontend
-      #   uses: aquasecurity/trivy-action@v0.36.0
-      #   with:
-      #     scan-type: fs
-      #     scan-ref: ./frontend/package-lock.json
-      #     severity: HIGH,CRITICAL
-      #     exit-code: 1
+      - name: Trivy Filesystem Scan - Frontend
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: ./frontend/package-lock.json
+          severity: HIGH,CRITICAL
+          exit-code: 1
 
       #########################################################
       # Build Backend Image
